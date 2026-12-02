@@ -1,5 +1,7 @@
 # One Data — Release Readiness
 
+> Planning update 2026-12-02: เป้าหมายล่าสุดอยู่ใน [ODS Parity Plan v1.1](ODS_PARITY_PLAN.md). G0–G5 ด้านล่างคือ deployment/pilot checkpoint เดิม ไม่ใช่การตรวจรับ clone/parity; เป้าหมายระยะ A ต้องผ่านทั้ง parity acceptance และ production readiness. ผล test สิงหาคมยังต้องรันใหม่ก่อนใช้เป็น baseline เริ่มพัฒนารอบใหม่.
+
 อัปเดตล่าสุด: 30 สิงหาคม 2569 (2026)
 
 ## คำตัดสินปัจจุบัน

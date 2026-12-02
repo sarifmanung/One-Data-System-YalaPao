@@ -1,5 +1,7 @@
 # One Data System — Architecture Baseline
 
+> Planning update — 2 ธันวาคม 2569: เป้าหมายล่าสุดคือเทียบเท่า ODS ต้นแบบครบก่อน customization ตาม [ODS Parity Plan](docs/ODS_PARITY_PLAN.md). เอกสารด้านล่างอธิบาย architecture/implementation checkpoint เดิม; ข้อกำหนด paper-first, Portal-only และการมอบ calculation/report ให้ Special ต้องทบทวนกับ parity matrix ก่อนเปลี่ยนโค้ด. รอบนี้ยังไม่มี runtime/schema migration และงานลา/Special เดิมยังพักอยู่.
+
 เอกสารคำแนะนำด้านสถาปัตยกรรมก่อนเริ่มพัฒนาระบบ One Data System สำหรับองค์การบริหารส่วนจังหวัดยะลา
 
 - สถานะ: Target architecture baseline — NestJS/Next.js foundation implemented in coexistence; current Laravel/Vue implementation remains the migration baseline

@@ -2,18 +2,28 @@
 
 เอกสารวิเคราะห์ระบบเพื่อการสร้างใหม่แบบ Clean-Room
 
-- เวอร์ชันเอกสาร: 1.31 — Edge Gateway & Observability Gate Checkpoint
-- แก้ไขล่าสุด: 30 สิงหาคม 2569 (2026)
+- เวอร์ชันเอกสาร: 1.33 — Second-pass ODS Parity Planning Review
+- แก้ไขล่าสุด: 2 ธันวาคม 2569 (2026)
 - วันที่สำรวจ: 10–11 สิงหาคม และ 29 สิงหาคม 2569 (2026)
 - ขอบเขตที่สำรวจ: หน่วยงาน รพ.สต. 1 แห่ง และสังกัดระดับองค์การบริหารส่วนจังหวัดที่เชื่อมกัน
 - บัญชีที่ใช้สำรวจ: บัญชีผู้ดูแลระบบซึ่งมองเห็นทั้งขอบเขต “หน่วยงาน” และ “สังกัด”
 - วิธีสำรวจ: ใช้งานหน้าจอตามปกติใน Chrome ทั้ง read-only discovery และ end-to-end mutation ด้วยข้อมูลสังเคราะห์ในระบบทดลองที่เจ้าของอนุญาต ครอบคลุม create/edit/approve/reject/cancel/delete/activate/lock-toggle ตาม workflow ที่เข้าถึงได้ รวมถึงการตรวจ UX/UI, tenant/affiliation workspace, เอกสาร/รายงาน และการกระจายประกาศ
 - ข้อจำกัดความปลอดภัย: ใช้ข้อมูลสังเคราะห์ที่มี tag เฉพาะ, ไม่แก้ระเบียนจริงที่มีอยู่ก่อน, คืนค่าการตั้งค่า/วงรอบและล้างระเบียนทดสอบที่ลบได้, ไม่ตรวจ cookie/token/local storage และไม่นำข้อมูลส่วนบุคคลมาใส่ในเอกสาร; หลัง audit รอบ 29 สิงหาคมตรวจยืนยันว่า marker ถูกล้างครบและ dashboard กลับสู่ baseline บุคลากร 12 คน, ปฏิบัติงาน/ลา/ไปราชการวันนี้ 0 รายการ โดยไม่แตะประวัติเดิมของระบบ
 
+## เป้าหมายล่าสุด — 2 ธันวาคม 2569
+
+เจ้าของโครงการกำหนดให้สร้างความสามารถและประสบการณ์ใช้งานเทียบเท่า ODS ต้นแบบครบก่อน แล้วจึงปรับแต่งเฉพาะของเรา. อ่านเนื้อหาคู่มือ ODS ครบ 28 หน้าแล้ว โดยไม่รวม SmartTemp; แผนเทียบโค้ด/ข้อกำหนด/ช่องว่าง/ลำดับพัฒนา/เกณฑ์ตรวจรับอยู่ใน [ODS Parity Plan](docs/ODS_PARITY_PLAN.md).
+
+ทิศทางนี้แทนลำดับเป้าหมาย MVP เฉพาะ People/Leave/Special ที่บันทึกใน revision 1.5–1.31 เมื่อขัดกัน. รายละเอียดด้านล่างยังเป็นหลักฐานการสำรวจและ implementation history; paper-first, Portal-only login และ Special-owned calculation ยังเป็นพฤติกรรมโค้ดปัจจุบัน แต่ไม่ถือว่าเทียบเท่าต้นแบบแล้ว. ยังไม่เปลี่ยน application/schema หรือเริ่มงานลา/Special ที่พักไว้. คง NestJS/Next.js และโค้ด integration เป็นฐานเพื่อประเมินใช้ต่อ พร้อมทบทวน boundary ก่อนลงมือเปลี่ยน.
+
+แผนใหม่เป็นเอกสารประกอบที่ต้องอ่านร่วมกับ Blueprint นี้; ณ revision 1.33 การอ้างไฟล์ Blueprint เดียวจะไม่ครอบคลุม parity matrix ล่าสุด. ทบทวนข้อความ 28 หน้าและภาพไม่ซ้ำ 100 ภาพครบระดับ inventory แล้วตาม [Manual Review](docs/ODS_MANUAL_REVIEW.md). แผนเวอร์ชัน 1.1 มี requirement groups 84 ข้อ, decisions 10 เรื่อง, work packages, golden cases และ readiness gates. ยังยืนยัน 100% ไม่ได้จากคู่มือ/ภาพเพียงอย่างเดียว เพราะฟอร์มที่ซ่อน สิทธิ์ สูตร และ PDF ต้องทดลองกับ reference version จริงก่อน; ห้ามตีความภาพตัวอย่างว่าเป็น runtime acceptance.
+
 ## Revision History
 
 | Version | วันที่       | การเปลี่ยนแปลง                                                                                                                                                                                                                                                                   |
 | ------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.33 | 2 ธ.ค. 2569 | อ่าน ODS ซ้ำ 28 หน้า ตรวจภาพไม่ซ้ำ 100 ภาพระดับ inventory; ขยาย parity matrix 84 groups, ownership/decision gates, work packages, data invariants, golden cases และ readiness criteria; พบ multi-shift/day และ report-preview anomalies โดยยังไม่เปลี่ยน application |
+| 1.32 | 2 ธ.ค. 2569 | เปลี่ยนเป้าหมายเป็น ODS parity ก่อน customization; อ่านคู่มือ 28 หน้าเฉพาะ ODS, เพิ่มแผนเทียบรายความสามารถ/ช่องว่าง/phase/acceptance และระบุความต่างกับ paper-first/Portal/Special โดยยังไม่แก้ application |
 | 1.0     | 10 ส.ค. 2569 | Clean-room discovery, screen/API inventory และ reimplementation blueprint ฉบับแรก                                                                                                                                                                                                |
 | 1.1     | 10 ส.ค. 2569 | เพิ่มข้อมูลเป้าหมาย: อบจ.ยะลา, รพ.สต. 38 แห่ง และบุคลากร 267 คน                                                                                                                                                                                                                  |
 | 1.2     | 10 ส.ค. 2569 | ปรับลำดับพัฒนาเป็น People/Organization Core → Leave → ฉ.10/11 → Excel/Report และเพิ่ม Calculation Run/Snapshot/Pilot rollout                                                                                                                                                     |

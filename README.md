@@ -1,5 +1,7 @@
 # One Data System — Yala PAO
 
+เป้าหมายล่าสุด (2 ธันวาคม 2569): สร้างระบบให้เทียบเท่า ODS ต้นแบบครบก่อนปรับแต่งเฉพาะของเรา. เริ่มอ่านแผนงานล่าสุดที่ [ODS Parity Plan v1.1](docs/ODS_PARITY_PLAN.md) และ [Manual Review](docs/ODS_MANUAL_REVIEW.md); ส่วน implementation/runtime ด้านล่างเป็น checkpoint ที่มีอยู่จริงและยังไม่ใช่การรับรอง parity. Blueprint อัปเดตเป็น revision 1.33 แล้ว.
+
 ระบบศูนย์กลางข้อมูลบุคลากรและการลา รุ่นเริ่มต้นของสถาปัตยกรรม Modular Monolith ตาม [Blueprint](<One Data System - Reimplementation Blueprint.md>) และ [Architecture baseline](ARCHITECTURE.md)
 
 รายละเอียด field และ protocol ของการเชื่อม Special อยู่ที่ [Integration Contract](docs/INTEGRATION_CONTRACT.md)

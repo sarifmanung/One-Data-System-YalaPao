@@ -1,5 +1,7 @@
 # One Data Implementation Status
 
+> Planning update 2026-12-02: ดู [ODS Parity Plan](ODS_PARITY_PLAN.md) สำหรับเป้าหมาย clone/parity ล่าสุด. ตารางด้านล่างเป็น implementation checkpoint เดิม ไม่ใช่ parity acceptance; build และ health ของ local ถูกตรวจซ้ำวันที่ 2 ธันวาคม แต่ test suite ทั้งหมดยังไม่ได้รันใหม่.
+
 อัปเดตล่าสุด: 30 สิงหาคม 2569 (2026)
 
 เอกสารนี้เป็น checkpoint ของการลงมือทำตาม [Blueprint](../One%20Data%20System%20-%20Reimplementation%20Blueprint.md) และ [Architecture](../ARCHITECTURE.md) โดยแยกสิ่งที่ build/test แล้วออกจากสิ่งที่ยังไม่ควรนำไปใช้จริง

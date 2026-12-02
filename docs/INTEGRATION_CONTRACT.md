@@ -1,5 +1,7 @@
 # One Data ↔ Special-Allowances Integration Contract
 
+> Planning update 2026-12-02: สัญญาด้านล่างอธิบายโค้ดปัจจุบัน ไม่ใช่ข้อสรุป parity architecture. การเปลี่ยน People ownership หรือ reuse engine ต้องปิด DEC-03/06 ใน [ODS Parity Plan](ODS_PARITY_PLAN.md) ก่อน; รอบ review นี้ยังไม่เปลี่ยน payload/state หรือเปิด snapshot delivery.
+
 สถานะ: Target contract v1.1; compatibility adapter ปัจจุบันส่ง v1.0 ให้ source ที่ checkout อยู่
 วันที่: 29 สิงหาคม 2569 (2026)
 
